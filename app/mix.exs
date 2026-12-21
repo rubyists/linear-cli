@@ -81,12 +81,13 @@ defmodule LinearCli.MixProject do
       {:postgrex, "~> 0.22"},
       {:burrito, "~> 1.6"},
       {:sourceror, "~> 1.8", only: [:dev, :test]},
-      {:ash, "~> 3.0"},
+      {:ash, "~> 3.42"},
       {:igniter, "~> 0.6", only: [:dev, :test]},
       {:sbom, "~> 0.10", only: :dev, runtime: false},
-      # sbom pins hex_core ~> 0.19.0, which carries EEF-CVE-2026-103502 and
-      # EEF-CVE-2026-105274; override until sbom allows 0.20.
-      {:hex_core, "~> 0.20.0", only: :dev, runtime: false, override: true},
+      # sbom allows only hex_core ~> 0.19.0 or ~> 0.20.0 or ~> 0.21.1. All of
+      # those carry EEF-CVE-2026-141137 and EEF-CVE-2026-141265, so override
+      # to 0.22 until sbom allows it.
+      {:hex_core, "~> 0.22.0", only: :dev, runtime: false, override: true},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false}
       # {:dep_from_hexpm, "~> 0.3.0"},
