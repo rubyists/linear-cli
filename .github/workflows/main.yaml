@@ -150,12 +150,14 @@ jobs:
         # Ubuntu host unless TARGET_ABI overrides it. This is safe as a
         # step-scoped variable: cc_precompiler (used by exqlite) never sees it.
         # mix release then reuses the completed dependency in _build/prod.
+        # --include-children builds nimble_options first: mdex_native (since
+        # 0.4.0) calls it at compile time.
         if: startsWith(matrix.target, 'linux_')
         name: Pre-compile mdex_native with its musl NIF
         env:
           MIX_ENV: prod
           TARGET_ABI: musl
-        run: mix deps.compile mdex_native
+        run: mix deps.compile --include-children mdex_native
       -
         # Replace makeup_syntect's host NIF with its checksummed musl artifact,
         # then bundle and select Alpine's compatible libgcc runtime for both

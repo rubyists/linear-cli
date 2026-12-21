@@ -189,11 +189,13 @@ jobs:
           MIX_ENV: prod
         run: mix deps.compile --include-children makeup_syntect
       -
+        # --include-children builds nimble_options first: mdex_native (since
+        # 0.4.0) calls it at compile time.
         name: Pre-compile mdex_native with its musl NIF
         env:
           MIX_ENV: prod
           TARGET_ABI: musl
-        run: mix deps.compile mdex_native
+        run: mix deps.compile --include-children mdex_native
       -
         name: Install and repair the musl NIFs
         run: ../ci/prepare_musl_nifs.sh
