@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.12.1](https://github.com/rubyists/linear-cli/compare/v2.12.0...v2.12.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* update hex dependencies which were flagged by hex.audit ([#321](https://github.com/rubyists/linear-cli/issues/321)) ([fd02d14](https://github.com/rubyists/linear-cli/commit/fd02d14b7a25c9865197ebafaae8ff4f8629f538))
+
 ## [2.12.0](https://github.com/rubyists/linear-cli/compare/v2.11.3...v2.12.0) (2026-11-23)
 
 
